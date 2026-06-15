@@ -1,0 +1,17 @@
+.spf-has-filter .\#collection-grid-header,
+.spf-has-filter .\#pagination-wrapper {
+  display: none!important;
+}
+
+.spf-has-filter #gf_pagination_wrap {
+    visibility: visible!important;
+}
+
+
+@media (min-width: 768px) {
+  #gf_pagination_wrap .pagination > span.current, #gf_pagination_wrap .pagination > span.deco, #gf_pagination_wrap .pagination > span > a {
+    color: #000!important;
+    font-size: 20px!important;
+    padding: 8px 13px;
+}
+}

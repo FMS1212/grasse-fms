@@ -1,0 +1,56 @@
+{% comment %}
+Extra description above “You may also like”.
+Uses product metafield (custom.extra_description) if filled,
+otherwise falls back to a default richtext from section settings.
+{% endcomment %}
+
+<style>
+  .extra-product-description li { margin-left: 20px; }
+  .extra-product-description .specifications { margin-top: 60px; }
+  .extra-product-description { margin: 32px 0; }
+</style>
+
+<section class="extra-product-description">
+  <div class="container max-w-fluid">
+    <div class="section__head">
+
+      {% assign extra_html = '' %}
+
+      {%- if section.settings.use_product_metafield and product and product.metafields.custom.extra_description != blank -%}
+        {%- assign extra_html = product.metafields.custom.extra_description -%}
+      {%- elsif section.settings.richtext != blank -%}
+        {%- assign extra_html = section.settings.richtext -%}
+      {%- endif -%}
+
+      {%- if extra_html != blank -%}
+        <div class="page-width">
+          {%- if section.settings.heading != blank -%}
+            <h2 class="h4" style="margin-bottom:.5rem">{{ section.settings.heading }}</h2>
+          {%- endif -%}
+          <div class="rte">{{ extra_html }}</div>
+        </div>
+      {%- endif -%}
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Extra product description",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "More about this product" },
+    { "type": "richtext", "id": "richtext", "label": "Default description", "default": "<p>Add details here.</p>" },
+    { "type": "checkbox", "id": "use_product_metafield", "label": "Use product metafield (custom.extra_description) when available", "default": true }
+  ],
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "presets": [
+    {
+      "name": "Extra product description",
+      "category": "Product"
+    }
+  ]
+}
+{% endschema %}

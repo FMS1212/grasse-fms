@@ -1,0 +1,495 @@
+{% doc %}
+  @prompt
+    Develop a "image columns" image card section 
+    Each card should include:
+    
+    A custom image picker
+    
+    A bold name (text field).
+    
+    A catch info line  
+    
+    Layout:
+    
+    Arrange cards in a responsive grid (4 per row on desktop, 2 on tablet, and 1 on mobile).
+    
+    Each card should have a clean border, centered content, and small vertical spacing.
+    
+    Styling:
+    
+    Name should be bold and slightly larger (like an h3).
+    
+    The catch details should appear below in muted text.
+    
+    Add optional section heading and background color controls
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-image-columns-{{ ai_gen_id }} {
+    background-color: {{ block.settings.background_color }};
+    padding: 40px 20px;
+  }
+
+  .ai-image-columns-container-{{ ai_gen_id }} {
+    max-width: {{ settings.page_width }}px;
+    margin: 0 auto;
+  }
+
+  .ai-image-columns-heading-{{ ai_gen_id }} {
+    text-align: center;
+    margin: 0 0 40px;
+    font-size: 32px;
+    color: {{ block.settings.heading_color }};
+    text-transform: {{ settings.heading_text_transform }};
+    letter-spacing: {{ settings.heading_letter_spacing }};
+  }
+
+  .ai-image-columns-grid-{{ ai_gen_id }} {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: {{ block.settings.card_spacing }}px;
+  }
+
+  .ai-image-columns-card-{{ ai_gen_id }} {
+    border: {{ block.settings.border_width }}px solid {{ block.settings.border_color }};
+    border-radius: {{ block.settings.border_radius }}px;
+    padding: {{ block.settings.card_padding }}px;
+    text-align: center;
+    background-color: {{ block.settings.card_background }};
+    transition: transform 0.3s ease;
+  }
+
+  .ai-image-columns-card-{{ ai_gen_id }}:hover {
+    transform: translateY(-4px);
+  }
+
+  .ai-image-columns-image-wrapper-{{ ai_gen_id }} {
+    width: 100%;
+    margin-bottom: 16px;
+    overflow: hidden;
+    border-radius: {{ block.settings.image_border_radius }}px;
+  }
+
+  .ai-image-columns-image-{{ ai_gen_id }} {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    aspect-ratio: {{ block.settings.image_aspect_ratio }};
+  }
+
+  .ai-image-columns-placeholder-{{ ai_gen_id }} {
+    width: 100%;
+    aspect-ratio: {{ block.settings.image_aspect_ratio }};
+    background-color: #f4f4f4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: {{ block.settings.image_border_radius }}px;
+  }
+
+  .ai-image-columns-placeholder-{{ ai_gen_id }} svg {
+    width: 60%;
+    height: 60%;
+    opacity: 0.3;
+  }
+
+  .ai-image-columns-name-{{ ai_gen_id }} {
+    font-size: {{ block.settings.name_font_size }}px;
+    font-weight: 700;
+    margin: 0 0 8px;
+    color: {{ block.settings.name_color }};
+  }
+
+  .ai-image-columns-catch-{{ ai_gen_id }} {
+    font-size: {{ block.settings.catch_font_size }}px;
+    color: {{ block.settings.catch_color }};
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  @media screen and (max-width: 989px) {
+    .ai-image-columns-grid-{{ ai_gen_id }} {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-image-columns-grid-{{ ai_gen_id }} {
+      grid-template-columns: 1fr;
+    }
+
+    .ai-image-columns-heading-{{ ai_gen_id }} {
+      font-size: 24px;
+      margin-bottom: 24px;
+    }
+  }
+{% endstyle %}
+
+<div class="ai-image-columns-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-image-columns-container-{{ ai_gen_id }}">
+    {% if block.settings.section_heading != blank %}
+      <h2 class="ai-image-columns-heading-{{ ai_gen_id }}">{{ block.settings.section_heading }}</h2>
+    {% endif %}
+
+    <div class="ai-image-columns-grid-{{ ai_gen_id }}">
+      {% for i in (1..8) %}
+        {% liquid
+          assign image_key = 'image_' | append: i
+          assign name_key = 'name_' | append: i
+          assign catch_key = 'catch_' | append: i
+          
+          assign card_image = block.settings[image_key]
+          assign card_name = block.settings[name_key]
+          assign card_catch = block.settings[catch_key]
+        %}
+
+        {% if card_image != blank or card_name != blank or card_catch != blank %}
+          <div class="ai-image-columns-card-{{ ai_gen_id }}">
+            <div class="ai-image-columns-image-wrapper-{{ ai_gen_id }}">
+              {% if card_image != blank %}
+                <img
+                  src="{{ card_image | image_url: width: 600 }}"
+                  alt="{{ card_image.alt | escape }}"
+                  class="ai-image-columns-image-{{ ai_gen_id }}"
+                  loading="lazy"
+                  width="{{ card_image.width }}"
+                  height="{{ card_image.height }}"
+                >
+              {% else %}
+                <div class="ai-image-columns-placeholder-{{ ai_gen_id }}">
+                  {{ 'image' | placeholder_svg_tag }}
+                </div>
+              {% endif %}
+            </div>
+
+            {% if card_name != blank %}
+              <h3 class="ai-image-columns-name-{{ ai_gen_id }}">{{ card_name }}</h3>
+            {% endif %}
+
+            {% if card_catch != blank %}
+              <p class="ai-image-columns-catch-{{ ai_gen_id }}">{{ card_catch }}</p>
+            {% endif %}
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Image columns",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section"
+    },
+    {
+      "type": "text",
+      "id": "section_heading",
+      "label": "Heading"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#151515"
+    },
+    {
+      "type": "header",
+      "content": "Card style"
+    },
+    {
+      "type": "color",
+      "id": "card_background",
+      "label": "Card background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "card_padding",
+      "min": 0,
+      "max": 40,
+      "step": 4,
+      "unit": "px",
+      "label": "Card padding",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "card_spacing",
+      "min": 8,
+      "max": 40,
+      "step": 4,
+      "unit": "px",
+      "label": "Card spacing",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "border_width",
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "unit": "px",
+      "label": "Border width",
+      "default": 1
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border color",
+      "default": "#ebebeb"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "label": "Border radius",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Image"
+    },
+    {
+      "type": "select",
+      "id": "image_aspect_ratio",
+      "label": "Aspect ratio",
+      "options": [
+        {
+          "value": "1 / 1",
+          "label": "1:1"
+        },
+        {
+          "value": "3 / 4",
+          "label": "3:4"
+        },
+        {
+          "value": "4 / 3",
+          "label": "4:3"
+        },
+        {
+          "value": "16 / 9",
+          "label": "16:9"
+        }
+      ],
+      "default": "1 / 1"
+    },
+    {
+      "type": "range",
+      "id": "image_border_radius",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "label": "Image border radius",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "name_font_size",
+      "min": 14,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "label": "Name font size",
+      "default": 18
+    },
+    {
+      "type": "color",
+      "id": "name_color",
+      "label": "Name color",
+      "default": "#151515"
+    },
+    {
+      "type": "range",
+      "id": "catch_font_size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Catch info font size",
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "catch_color",
+      "label": "Catch info color",
+      "default": "#65706e"
+    },
+    {
+      "type": "header",
+      "content": "Card 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "name_1",
+      "label": "Name"
+    },
+    {
+      "type": "text",
+      "id": "catch_1",
+      "label": "Catch info"
+    },
+    {
+      "type": "header",
+      "content": "Card 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "name_2",
+      "label": "Name"
+    },
+    {
+      "type": "text",
+      "id": "catch_2",
+      "label": "Catch info"
+    },
+    {
+      "type": "header",
+      "content": "Card 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "name_3",
+      "label": "Name"
+    },
+    {
+      "type": "text",
+      "id": "catch_3",
+      "label": "Catch info"
+    },
+    {
+      "type": "header",
+      "content": "Card 4"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_4",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "name_4",
+      "label": "Name"
+    },
+    {
+      "type": "text",
+      "id": "catch_4",
+      "label": "Catch info"
+    },
+    {
+      "type": "header",
+      "content": "Card 5"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_5",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "name_5",
+      "label": "Name"
+    },
+    {
+      "type": "text",
+      "id": "catch_5",
+      "label": "Catch info"
+    },
+    {
+      "type": "header",
+      "content": "Card 6"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_6",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "name_6",
+      "label": "Name"
+    },
+    {
+      "type": "text",
+      "id": "catch_6",
+      "label": "Catch info"
+    },
+    {
+      "type": "header",
+      "content": "Card 7"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_7",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "name_7",
+      "label": "Name"
+    },
+    {
+      "type": "text",
+      "id": "catch_7",
+      "label": "Catch info"
+    },
+    {
+      "type": "header",
+      "content": "Card 8"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_8",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "name_8",
+      "label": "Name"
+    },
+    {
+      "type": "text",
+      "id": "catch_8",
+      "label": "Catch info"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image columns"
+    }
+  ]
+}
+{% endschema %}

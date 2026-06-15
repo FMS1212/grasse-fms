@@ -1,0 +1,335 @@
+ 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ 
+<style>
+
+      
+  
+  .contact_pg_address{    padding: 35px 40px 40px;
+    background: #fff;
+    border-radius: 10px;}
+  .bottomsection{background: #fff;
+    position: inherit;
+    box-shadow: none;margin-top: 0px;
+    padding: 34px 34px;
+    border-radius: 10px;}
+  .contact-form-outer{    margin-top: 0px;
+    background: #fff;
+    position: inherit;
+    box-shadow: none;
+    padding: 34px 34px;
+    border-radius: 10px;}
+  .contact-form-outer h3{
+  position: relative;
+    text-transform: capitalize;
+    font-weight: 900;
+    margin-bottom: 30px;
+    font-size: 36px;
+    line-height: 1.1;
+    color: #1F1F1E;
+    margin-top: -7px;
+  }
+  #contactFormMessage{width:100%;}
+  
+  .single_con_add p{    margin-top: -10px;
+    font-weight: bold;
+    color: #1F1F1E;
+    margin-bottom: 8px;
+    font-size: 18px;}
+  
+  .contact_pg_address h3{    margin-bottom: 27px;
+    font-size: 16px;
+    letter-spacing: 0px;
+    line-height: 1.5;font-weight: 600;
+    margin-top: -2px;color:#000;}
+  .contact-form input, .contact-form textarea{background:#ebf2ee;padding:27px 18px;font-size:15px;border: 0px solid #dfdfdf;border-radius: 5px;width: 100%;
+    margin-bottom: 20px;}
+  
+  .contact-form #contact-form .con-field{    outline: inherit;
+    width: 100%;
+    margin-bottom: 20px;
+    padding: 5px 25px;
+    line-height: 48px;
+    border: 1px solid transparent;
+    background: #EBF2EE;
+    border-radius: 5px;
+} 
+  .mt-20{margin-top:40px;}
+  
+ .single_con_add { display:inline-block;padding:5px 0 40px 60px;}
+  .single_con_add.homeicon {background:url('https://cdn.shopify.com/s/files/1/1531/7977/files/ic1.jpg?v=1628837770') no-repeat;}
+  .single_con_add.emailicon{background:url('https://cdn.shopify.com/s/files/1/1531/7977/files/ic2.jpg?v=1628837770') no-repeat;}
+  .single_con_add.callicon{background:url('https://cdn.shopify.com/s/files/1/1531/7977/files/ic3.jpg?v=1628837959') no-repeat;}
+  .single_con_add:last-child{padding-bottom:0;}
+  
+  .btn{padding: 19px 20px;    
+    border-radius: 5px;    margin-top: 15px;}
+  .c-link{font-weight:bold;}
+  .blmap{height:431px;  margin-top:60px;}
+  .page-header-nb{display:none;}
+  .contactrow{
+    display:flex;
+    flex-grow: 1;
+    justify-content: center;
+        max-width: 1200px;
+    margin: 0 auto;
+        
+gap: 12px;
+
+  }
+  .btncolor{
+    background-color: orange;}
+  .content{
+    width: min-content;}
+  .contactfeild{    display: flex;
+    width: 754px;
+    gap: 12px;}
+   @media only screen and (max-width: 481px) {
+  .contact_pg_address {
+    padding: 35px 24px 0px;
+    }
+    .contact-form-outer h3{font-size: 4vh;}
+    .page-header-title-nb{font-size: 4vh;}
+            .contactrow{
+    display:flex;
+    flex-grow: 1;
+    justify-content: center;
+             flex-direction: column;
+  }
+     .content {
+    width: min-content;
+    margin: 0 auto;
+}
+     .contactfeild{
+       flex-direction: column;
+       width:100%
+     }
+   }
+
+</style>
+
+  
+ 
+
+<br>
+ <div class="container ">
+   
+   
+      
+   <div class="row contactrow" >
+    <div class="col-md-4 contactfeild"  >
+      
+<div class="contact_pg_address " >
+  
+  <h3>
+                              If you would like to initiate a return or exchange for your order, please either reply to the original order confirmation email with your request, email <span><a target="_blank" class="c-link" delay="150" data-sk="tooltip_parent" href="mailto:customerservice@fishermans-marine.com" rel="noopener noreferrer">customerservice@fishermans-marine.com</a> </span> with your order number and details, or fill out the form to the right. We'll get back to you with next steps!</h3>
+                            
+        
+  <p><span style="font-weight: 400;">Please review our </span><a href="https://fishermans-marine.com/pages/returns-and-exchanges"><span style="font-weight: 400;">return policy</span></a><span style="font-weight: 400;"> for important information regarding returns. Exchanges and returns for store credit are free! <b>You are responsible for return shipping charges for any return resulting in a refund to your original method of payment.</b> This amount will be deducted from the total return once processed.</span></p>    
+      <br>
+                            <!-- <div  ><b data-stringify-type="bold">Return Shipment Address:</b></div> -->
+<div  >
+<!-- <b data-stringify-type="bold"></b>
+
+   <span>2201 15th Ave W, Seattle, WA 98119
+
+
+</span> -->
+  <!-- <span>1120 NW Ballard Way Seattle, WA 98107
+
+</span> -->
+  <!-- <span>1120 NW Ballard Way
+Seattle, WA 98107
+</span> -->
+</div>
+                            
+  
+    
+  
+  
+                           
+                        </div>
+      </div>
+         <div class="col-md-8 ">
+           <div class="row bottomrow  "  >
+      <div class="contact-form-outer">
+           <h3>Submit a Return or Exchange
+</h3>
+        <br>
+        
+         <div class="row   mobile_m0"  >
+     
+    <div class="col-md-12">
+      {% form 'contact' %}
+        {% if form.posted_successfully? %}
+          <div class="alert alert-success m15">
+            {{ 'contact.form.post_success' | t }}
+          </div>
+        {% endif %}
+        <div class="m15">
+          {% include 'form-errors-custom' %}
+        </div>
+      <div class="row ">
+      <div  class="col-lg-6 col-sm-12 contactfeild">
+      <label class="fields_label" for="contactFormName" style="visibility:hidden;display:none;">{{ 'contact.form.name' | t }}</label>
+        <input type="text" id="contactFormName" class="contact-input" name="contact[name]" placeholder="Name" autocapitalize="words" value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}">
+<!--       </div>
+         <div  class="col-lg-6 col-sm-12"> -->
+      <label class="fields_label" for="contactFormEmail" style="visibility:hidden;display:none;">{{ 'contact.form.email' | t }}</label>
+        <input type="email" name="contact[email]" id="contactFormEmail" placeholder="Email" class="contact-input" value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}">
+
+      </div>
+       
+         <div  class="col-lg-6 col-sm-12 contactfeild">
+      <label class="fields_label" for="contactFormPhone" style="visibility:hidden;display:none;">{{ 'contact.form.phone' | t }}</label>
+      	<input type="tel" name="contact[phone]" id="contactFormPhone" placeholder="Phone" class="contact-input" pattern="[0-9]*" value="{% if form.phone %}{{ form.phone }}{% elsif customer %}{{ customer.phone }}{% endif %}">
+
+<!--       </div>
+        
+          <div  class="col-lg-6 col-sm-12"> -->
+      <label class="fields_label" for="order_number" style="visibility:hidden;display:none;">{{ 'contact.form.ordernumber' | t }}</label>
+      	<input type="text" name="contact[order_number]" id="order_number" placeholder="Order Number" class="contact-input"  value="{% if form.order_number %}{{ form.order_number }}{% elsif customer %}{{ customer.order_number }}{% endif %}">
+
+      </div>
+        
+      
+      </div>
+     
+        
+
+      	
+      	
+      
+      
+      	<label class="fields_label" for="contactFormMessage" style="visibility:hidden;display:none;">{{ 'contact.form.message' | t }}</label>
+      	<textarea name="contact[body]" id="contactFormMessage" placeholder="Your Message" class="contact-textarea" rows="4">{% if form.body %}{{ form.body }}{% endif %}</textarea>
+      	<br>
+        <button type="submit" class="btn btn-primary btncolor">{{ 'contact.form.submit' | t }}</button>
+      <br>
+      {% endform %}
+    </div>
+  </div>
+      
+        
+        
+        
+        
+        
+           </div>
+           </div>
+           
+            
+           
+      </div>
+  </div>
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   </div>
+
+
+ 
+
+ 
+
+
+ 
+<br><br><br><br>
+ 
+ 
+ 
+ 
+{% schema %}
+{
+   "name":"Contact page",
+   "settings":[
+      {
+         "type": "header",
+         "content": "Header"
+      },
+	  {
+         "type":"image_picker",
+         "id":"image",
+         "label":"Background image"
+      },
+	  {
+         "type": "header",
+         "content": "Content"
+      },
+      {
+         "type":"checkbox",
+         "id":"show_google_map",
+         "label":"Show Google map"
+      },
+	  {
+        "id": "api_key",
+        "type": "text",
+        "label": "Google Maps API key",
+        "info": "You’ll need to [register a Google Maps API Key](https://help.shopify.com/manual/using-themes/troubleshooting/map-section-api-key) to display the map"
+      },
+      {
+        "id": "heading",
+        "type": "text",
+        "label": "Heading",
+        "default": "Store name"
+      },
+      {
+        "id": "address",
+        "type": "richtext",
+        "label": "Address and hours",
+        "default": "<p>123 Fake St.<br>Toronto, Canada</p><p>Mon - Fri, 10am - 9pm<br>Saturday, 11am - 9pm<br>Sunday, 11am - 5pm</p>"
+      },
+      {
+         "type":"select",
+         "id":"caption_style",
+         "label":"Caption style",
+         "default":"white",
+         "options":[
+            {
+               "label":"White",
+               "value":"white"
+            },
+            {
+               "label":"Alternate",
+               "value":"alt"
+            },
+            {
+               "label":"Primary",
+               "value":"primary"
+            },
+            {
+               "label":"Dark",
+               "value":"dark"
+            }
+         ]
+      },
+      {
+        "id": "map_address",
+        "type": "text",
+        "label": "Map address",
+        "info": "Google Maps will find the exact location",
+        "default": "80 Spadina Ave, Toronto"
+      },
+      {
+        "id": "button_text",
+        "type": "text",
+        "label": "Map link label",
+        "default": "Get directions"
+      },
+	  {
+        "type": "image_picker",
+        "id": "background_image",
+        "label": "Image",
+        "info": "Displayed if the map isn’t loaded"
+      }
+   ]
+}
+{% endschema %}

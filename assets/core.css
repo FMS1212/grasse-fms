@@ -1,0 +1,208 @@
+body{
+  margin:0;
+  font-family:var(--font-body-family);
+  font-size:var(--font-size-base);
+  font-weight:var(--font-body-weight);
+  line-height:var(--line-height-base);
+  color:rgba(var(--color-text),1);
+  background-color:rgba(var(--color-background),1);
+  -webkit-text-size-adjust:100%;
+  -webkit-tap-highlight-color:transparent;
+}
+
+.h2,h1,h2,h3,h4,h5,h6{
+  margin-top:0;
+  margin-bottom:var(--spacer-50);
+  font-weight:var(--font-body-weight-bold);
+  line-height:1.2;
+}
+
+h1{font-size:calc(var(--font-size-base)*2.5)}
+.h2,h2{font-size:calc(var(--font-size-base)*2)}
+h3{font-size:calc(var(--font-size-base)*1.75)}
+h4{font-size:calc(var(--font-size-base)*1.5)}
+h5{font-size:calc(var(--font-size-base)*1.25)}
+h6{font-size:calc(var(--font-size-base)*1)}
+
+p{
+  margin-top:0;
+  margin-bottom:var(--spacer);
+}
+
+a,a:hover{
+  color:rgb(var(--color-link));
+}
+
+img{
+  max-width:100%;
+  height:auto;
+}
+
+.hide-loading{
+  display:none;
+}
+
+.block{display:block}
+.flex{display:flex}
+.flex-center{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.flex-between-center{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.visually-hidden{
+  position:absolute!important;
+  overflow:hidden;
+  width:1px;
+  height:1px;
+  margin:-1px;
+  padding:0;
+  border:0;
+  clip:rect(0 0 0 0);
+  word-wrap:normal!important;
+}
+
+@media (max-width:991px){
+  .mobile-visually-hidden{
+    position:absolute!important;
+    overflow:hidden;
+    width:1px;
+    height:1px;
+    margin:-1px;
+    padding:0;
+    border:0;
+    clip:rect(0 0 0 0);
+    word-wrap:normal!important;
+  }
+}
+
+@media (min-width:992px){
+  .desktop-visually-hidden{
+    position:absolute!important;
+    overflow:hidden;
+    width:1px;
+    height:1px;
+    margin:-1px;
+    padding:0;
+    border:0;
+    clip:rect(0 0 0 0);
+    word-wrap:normal!important;
+  }
+}
+
+.heading-font{
+  font-family:var(--font-heading-family);
+  font-style:var(--font-heading-style);
+  font-weight:var(--font-heading-weight);
+  text-transform:var(--headings-text-transfrom, none);
+}
+
+.text-left{text-align:left}
+.text-center{text-align:center}
+.text-right{text-align:right}
+.uppercase{text-transform:uppercase}
+.bold{font-weight:var(--font-body-weight-bold)}
+.m0{margin:0}
+.overflow-hidden{overflow:hidden}
+
+.link{
+  display:inline;
+  cursor:pointer;
+  text-decoration:underline;
+}
+
+@media (min-width:992px){
+  .hide-desktop,.desktop-hidden{
+    display:none!important;
+  }
+}
+
+@media (max-width:991px){
+  .hide-mobile,.mobile-hidden{
+    display:none!important;
+  }
+}
+
+.\#icon{
+  color:inherit;
+  fill:currentColor;
+  width:calc(var(--spacer)*1.7);
+  height:calc(var(--spacer)*1.7);
+  stroke-width:1.5;
+  vertical-align:top;
+}
+
+.\#section.\@spaced.\@color-scheme\:default{
+  margin-top:2.5rem;
+  margin-bottom:4.5rem;
+}
+
+.\#section.\@spaced:not(.\@color-scheme\:default){
+  padding-top:1.5rem;
+  padding-bottom:1.5rem;
+}
+
+.\#section.\@bg\:alt{background-color:#f2f2f2}
+.\#section.\@bg\:dark{background-color:#1a1a1a}
+.\#section.\@bg\:primary{background-color:rgb(var(--color-base-accent-1))}
+
+.\#section.\@color-scheme\:alt,
+.\#section.\@color-scheme\:default{
+  color:rgba(var(--color-text),1);
+  background-color:rgba(var(--color-background),1);
+}
+
+.\#section.\@color-scheme\:alt{
+  background-color:rgba(var(--color-alt-background),1);
+}
+
+.\#section.\@color-scheme\:invert{
+  color:rgba(var(--color-background),1);
+  background-color:rgba(var(--color-text),1);
+}
+
+.\#section.\@color-scheme\:accent{
+  color:rgba(var(--color-accent-c),1);
+  background-color:rgba(var(--color-accent),1);
+}
+
+.\#section-header{
+  padding-left:3rem;
+  padding-right:3rem;
+  margin-bottom:0;
+}
+
+.\#section-header .\#hero{
+  margin:0;
+  width:100%;
+}
+
+.\#section-header .\#section-button{
+  margin-top:1rem;
+  padding:0;
+}
+
+@media (min-width:992px){
+  .\#section-header.\@side-button{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+  }
+
+  .\#section-header.\@side-button .\#section-button{
+    flex-shrink:0;
+  }
+}
+
+.\#section-button{
+  --text-align:var(--section-button-align, center);
+  margin-top:calc(var(--spacer)*2.5);
+  padding-left:3rem;
+  padding-right:3rem;
+  text-align:var(--text-align);
+}

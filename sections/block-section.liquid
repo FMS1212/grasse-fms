@@ -1,0 +1,406 @@
+ 
+
+
+{% schema %}
+{
+  "name": "Dynamic Blocks Section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_heading",
+      "label": "Section Heading",
+      "default": "Our Dynamic Content"
+    },
+    {
+      "type": "image_picker",
+      "id": "background-image",
+      "label": "Add Background image"
+    
+      
+    },
+    {
+      "type": "select",
+      "id": "block_width",
+      "label": "Block Width",
+      "options": [
+        { "value": "full", "label": "Full Width" },
+        { "value": "middle", "label": "Middle Width" },
+        { "value": "half", "label": "Half Width" }
+      ],
+      "default": "middle"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "content_block",
+      "name": "Content Block",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "block_image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "block_heading",
+          "label": "Heading",
+          "default": "Block Heading"
+        },
+        {
+          "type": "textarea",
+          "id": "block_text",
+          "label": "Text",
+          "default": "This is a description for the block."
+        },
+        {
+          "type": "url",
+          "id": "block_link",
+          "label": "Add Link URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Dynamic Blocks Section"
+    }
+  ]
+}
+{% endschema %}
+
+{% style %}
+  body{
+    /* background-image: url('https://fishermans-marine.com/cdn/shop/files/1450x400-2.jpg?v=1734467814'); */
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+ .dynamic-blocks-section {
+  padding: 20px 0px;
+  position: relative;
+  overflow: hidden;
+  max-width: 100%;
+  margin: 0px auto;
+}
+.store-locator .store-locator__header{    justify-content: center;}
+  span.store-locator-card__paragraph.store-locator-card__address{white-space: nowrap;}
+.dynamic-blocks-section__heading {
+  font-size:calc(var(--font-heading-scale) * var(--h3-multiplier));text-align: center;
+
+  /* font-size: 2rem; */
+  margin-bottom: 20px;
+}
+
+.dynamic-blocks-section__blocks {
+  display: flex;
+  gap: 20px;
+  transform: translateX(0);
+  transition: transform 0.5s ease;
+}
+.dynamic-block.dynamic-block--half{background:#F4F2ED !important;}
+.dynamic-block {
+  display: flex;
+    flex-direction: column;
+    background: #fff;
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+    transition: transform 0.4s ease, filter 0.4s ease, opacity 0.4s ease;
+    justify-content: center;
+    align-items: center;
+}
+.dynamic-block  a.read_more{color:#000; font-weight:bold;    font-size: 14px;}
+  
+
+/* Different block widths */
+.dynamic-block--full {
+  min-width: 100%;
+}
+
+.dynamic-block--middle {
+  min-width: 50%;
+}
+
+.dynamic-block--half {
+  min-width: 25%;
+  padding: 20px;
+}
+
+.dynamic-block img {
+  height: auto;
+  border-radius: 8px;
+  margin-bottom: 35px;
+  width: 100%;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.dynamic-block__heading {
+  /* font-size:var(--font-size-static-lg)}; */
+  margin-bottom: 10px;
+  color: white;
+}
+
+  
+
+ .footer__block-heading{font-size: var(--font-size-static-md) !important;font-weight: 600;
+    }
+.dynamic-block__text {
+  font-size: 1rem;
+  color: white; 
+  text-align: center;
+}
+
+  
+  #shopify-section-template--26808898912570__block_section_3rRcmz .dynamic-block__heading, #shopify-section-template--24694498754874__block_section_XFihJC .dynamic-block__text {
+    color: #000;font-size:calc(var(--font-heading-scale) * var(--h3-multiplier) * 0.6) !important;font-weight: 600;
+  }
+  #shopify-section-template--26808898912570__block_section_3rRcmz a.block_links{font-size: 14px;                                                                                color:#000;
+    font-weight: 600;}
+
+   #shopify-section-template--26808898912570__block_section_3rRcmz a.block_links{
+
+   }
+
+
+/* Arrows for navigation */
+.arrow {
+     position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    border: none;
+    padding: 15px 28px;
+    cursor: pointer;
+    z-index: 10;
+    border-radius: 50%;
+    font-size: 32px;
+}
+
+.arrow--left {
+  left: 10px;
+}
+
+.arrow--right {
+  right: 10px;
+}
+
+a.read_more {
+  color: white;
+  font-size: 1rem;
+  pointer-events: visible;
+}
+
+/* Odd and even block background colors */
+.colus-2, .colus-4, .colus-6, .colus-8, .colus-10, .colus-12 {
+  background-color: red;
+}
+
+  #shopify-section-template--26808898912570__block_section_3rRcmz .colus-2,
+  #shopify-section-template--26808898912570__block_section_3rRcmz .colus-4,
+  #shopify-section-template--26808898912570__block_section_3rRcmz .colus-6,
+  #shopify-section-template--26808898912570__block_section_3rRcmz .colus-8,
+  #shopify-section-template--26808898912570__block_section_3rRcmz .colus-10,
+  #shopify-section-template--26808898912570__block_section_3rRcmz .colus-12,
+
+  #shopify-section-template--26808898912570__block_section_3rRcmz .colus-1,
+  #shopify-section-template--26808898912570__block_section_3rRcmz .colus-3,
+  #shopify-section-template--26808898912570__block_section_3rRcmz .colus-5,
+  #shopify-section-template--26808898912570__block_section_3rRcmz .colus-7,
+  #shopify-section-template--26808898912570__block_section_3rRcmz .colus-9,
+  #shopify-section-template--26808898912570__block_section_3rRcmz .colus-11,
+
+  
+  { background-color: #fff;}
+
+.colus-1, .colus-3, .colus-5, .colus-7, .colus-9, .colus-11 {
+  background-color: blue;
+}
+
+  #shopify-section-template--26808898912570__block_section_3rRcmz .colus-2,
+  #shopify-section-template--26808898912570__block_section_3rRcmz .colus-4,
+  #shopify-section-template--26808898912570__block_section_3rRcmz .colus-6,
+  #shopify-section-template--26808898912570__block_section_3rRcmz .colus-8,
+  #shopify-section-template--26808898912570__block_section_3rRcmz .colus-10,
+  #shopify-section-template--26808898912570__block_section_3rRcmz .colus-12,
+
+  #shopify-section-template--26808898912570__block_section_3rRcmz .colus-1,
+  #shopify-section-template--26808898912570__block_section_3rRcmz .colus-3,
+  #shopify-section-template--26808898912570__block_section_3rRcmz .colus-5,
+  #shopify-section-template--26808898912570__block_section_3rRcmz .colus-7,
+  #shopify-section-template--26808898912570__block_section_3rRcmz .colus-9,
+  #shopify-section-template--26808898912570__block_section_3rRcmz .colus-11
+
+  
+  { background-color: #fff;}
+
+/* Hover effects - Highlight hovered block, blur others */
+/* .dynamic-blocks-section__blocks:hover .dynamic-block {
+  filter: blur(3px);
+  opacity: 0.6;
+  transform: scale(0.95);
+} */
+
+/* .dynamic-blocks-section__blocks .dynamic-block:hover {
+  filter: blur(0);
+  opacity: 1;
+  transform: scale(1.05);
+  box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.2);
+  z-index: 2;
+} */
+
+/* Image hover effect - Glow and slight scale */
+/* .dynamic-block:hover img {
+  transform: scale(1.1);
+  box-shadow: 0px 4px 15px rgba(0, 255, 255, 0.8);
+} */
+ 
+a.block_links {
+    text-decoration: none;
+    color: white;
+    text-align: center;
+}
+/* Responsive behavior */
+@media (max-width: 1024px) {
+  .dynamic-block {
+    min-width: 50% !important;
+  }
+  .dynamic-block img{
+    height: 250px;
+    width: 340px;
+  }
+}
+
+@media (max-width: 768px) {
+  .dynamic-block {
+    min-width: 100% !important;
+  }
+
+  .dynamic-blocks-section__blocks {
+    gap: 10px;
+  }
+  .dynamic-block img {
+    height: 225px;
+    width: 250px;
+  }
+
+  .dynamic-blocks-section {
+    max-width: 100% !important;
+  }
+}
+
+{% endstyle %}
+
+<div class="container max-w-fluid"><div class="section__head">
+ 
+
+<section class="section-main staff-section" style="background-repeat: no-repeat;padding: 30px 0; background-size: cover;">
+  <div class="dynamic-main dynamic-blocks-section">
+  
+<div class="section__head">
+            <div class="section__head-title"><h2 class="section__heading h3">{{ section.settings.section_heading }}</h2></div>
+          </div>
+  {% if section.blocks.size > 0 %}
+    <button class="arrow arrow--left" onclick="scrollBlocks(-1)" aria-label="Scroll left">&#x276E;</button>
+    <div class="dynamic-blocks-section__blocks">
+      {% for block in section.blocks %}
+        <div class="dynamic-block colus-{{ forloop.index }} dynamic-block--{{ section.settings.block_width | default: 'middle' }}">
+          <div>
+            <a class="block_links" href="{{ block.settings.block_link }}">
+             {% if block.settings.block_image != blank %}
+                <img src="{{ block.settings.block_image | img_url:'master' }}" alt="{{ block.settings.block_heading }}">
+              {% endif %}
+              <h3 class="dynamic-block__heading">{{ block.settings.block_heading }}</h3>
+              <p class="dynamic-block__text">{{ block.settings.block_text }}</p>
+            </a>
+          </div>
+         
+        </div>
+      {% endfor %}
+    </div>
+    <button class="arrow arrow--right" onclick="scrollBlocks(1)" aria-label="Scroll right">&#x276F;</button>
+  {% else %}
+    <p>No content available.</p>
+  {% endif %}
+  </div>
+</section>
+ </div>
+{% javascript %}
+document.addEventListener("DOMContentLoaded", function () {
+  const blocksContainer = document.querySelector('.dynamic-blocks-section__blocks');
+  const blocks = Array.from(blocksContainer.children);
+  let blockWidth = blocks[0]?.offsetWidth + 20 || 0; // Include gap, fallback for empty blocks
+  let isAnimating = false; // Prevent overlapping animations
+  let autoSlideInterval;
+
+  // Ensure block width is updated when the window resizes
+  window.addEventListener('resize', () => {
+    blockWidth = blocks[0]?.offsetWidth + 20 || 0; // Update block width on window resize
+  });
+
+  function slide(direction) {
+    if (isAnimating || !blockWidth) return; // Prevent overlapping animations or empty container
+    isAnimating = true;
+
+    if (direction === 1) {
+      // Scroll to the right
+      blocksContainer.style.transition = "transform 0.5s ease"; // Apply transition
+      blocksContainer.style.transform = `translateX(-${blockWidth}px)`; // Move blocks left
+
+      blocksContainer.addEventListener(
+        "transitionend",
+        () => {
+          const firstBlock = blocksContainer.firstElementChild;
+          blocksContainer.appendChild(firstBlock); // Move the first block to the end
+          blocksContainer.style.transition = "none"; // Remove transition temporarily
+          blocksContainer.style.transform = "translateX(0)"; // Reset position
+          requestAnimationFrame(() => (isAnimating = false)); // Allow new animation
+        },
+        { once: true }
+      );
+    } else if (direction === -1) {
+      // Scroll to the left
+      const lastBlock = blocksContainer.lastElementChild;
+      blocksContainer.insertBefore(lastBlock, blocksContainer.firstElementChild); // Move the last block to the front
+      blocksContainer.style.transition = "none"; // Temporarily remove transition
+      blocksContainer.style.transform = `translateX(-${blockWidth}px)`; // Set start position
+
+      requestAnimationFrame(() => {
+        blocksContainer.style.transition = "transform 0.5s ease"; // Apply transition
+        blocksContainer.style.transform = "translateX(0)"; // Smoothly transition back
+        blocksContainer.addEventListener(
+          "transitionend",
+          () => (isAnimating = false), // Allow new animation after the transition ends
+          { once: true }
+        );
+      });
+    }
+  }
+
+  // Auto Slide Functionality
+  function startAutoSlide() {
+    autoSlideInterval = setInterval(() => {
+      slide(1); // Slide to the right automatically
+    }, 150000); // Adjust time as needed (3000ms = 3 seconds)
+  }
+
+  function stopAutoSlide() {
+    clearInterval(autoSlideInterval);
+  }
+
+  // Start auto sliding when the page loads
+  startAutoSlide();
+
+  // Stop auto sliding when hovering over the blocks container
+  blocksContainer.addEventListener("mouseenter", stopAutoSlide);
+
+  // Restart auto sliding when hover is removed
+  blocksContainer.addEventListener("mouseleave", startAutoSlide);
+
+  // Attach the function to global scope for arrow button clicks
+  window.scrollBlocks = slide;
+});
+
+
+
+{% endjavascript %}

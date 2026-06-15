@@ -1,0 +1,515 @@
+<style>
+  #shopify-section-{{ section.id }} .fm-slideshow { position: relative; overflow: hidden; width: 100%; }
+  #shopify-section-{{ section.id }} .fm-slideshow__track { display: flex; width: 100%; transition: transform 500ms ease; will-change: transform; }
+  #shopify-section-{{ section.id }} .fm-slideshow__slide { position: relative; flex: 0 0 100%; width: 100%; overflow: hidden; }
+  #shopify-section-{{ section.id }} .fm-slideshow__slide[data-slide-link]:not([data-slide-link=""]) { cursor: pointer; }
+  #shopify-section-{{ section.id }} .fm-slideshow__button { position: absolute; top: 50%; z-index: 5; transform: translateY(-50%); width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(0,0,0,.35); color: #fff; font-size: 30px; line-height: 1; cursor: pointer; }
+  #shopify-section-{{ section.id }} .fm-slideshow__button--prev { left: 16px; }
+  #shopify-section-{{ section.id }} .fm-slideshow__button--next { right: 16px; }
+  #shopify-section-{{ section.id }} .fm-slideshow__pagination { position: absolute; left: 0; right: 0; bottom: 16px; z-index: 6; display: flex; justify-content: center; gap: 8px; }
+  #shopify-section-{{ section.id }} .fm-slideshow__dot { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.45); cursor: pointer; }
+  #shopify-section-{{ section.id }} .fm-slideshow__dot.is-active { background: #fff; }
+  #shopify-section-{{ section.id }} .hide-desktop { display: none !important; }
+  #shopify-section-{{ section.id }} .hide-mobile { display: block !important; }
+  @media screen and (max-width: 749px) {
+    #shopify-section-{{ section.id }} .hide-desktop { display: block !important; }
+    #shopify-section-{{ section.id }} .hide-mobile { display: none !important; }
+    #shopify-section-{{ section.id }} .fm-slideshow__button { display: none; }
+  }
+</style>
+
+<script>
+(function(){
+  function init(section){
+    var root = section || document.getElementById('shopify-section-{{ section.id }}');
+    if(!root) return;
+    var slider = root.querySelector('[data-fm-manual-slideshow]');
+    if(!slider || slider.dataset.fmReady === 'true') return;
+    var track = slider.querySelector('[data-fm-track]');
+    var slides = Array.prototype.slice.call(slider.querySelectorAll('[data-fm-slide]'));
+    var dots = Array.prototype.slice.call(slider.querySelectorAll('[data-fm-dot]'));
+    var prev = slider.querySelector('[data-fm-prev]');
+    var next = slider.querySelector('[data-fm-next]');
+    var autoplay = slider.getAttribute('data-autoplay') === 'true';
+    var delay = parseInt(slider.getAttribute('data-delay'),10) || 3000;
+    var current = 0, timer = null, startX = 0, startY = 0, moved = false;
+    if(!track || !slides.length) return;
+    slider.dataset.fmReady = 'true';
+    function goTo(i){
+      if(i < 0) i = slides.length - 1;
+      if(i >= slides.length) i = 0;
+      current = i;
+      track.style.transform = 'translateX(-' + (current * 100) + '%)';
+      slides.forEach(function(slide, index){ slide.classList.toggle('is-active', index === current); slide.setAttribute('aria-hidden', index === current ? 'false':'true'); });
+      dots.forEach(function(dot, index){ dot.classList.toggle('is-active', index === current); dot.setAttribute('aria-current', index === current ? 'true':'false'); });
+    }
+    function stop(){ if(timer) window.clearInterval(timer); timer = null; }
+    function start(){ stop(); if(autoplay && slides.length > 1){ timer = window.setInterval(function(){ goTo(current + 1); }, delay); } }
+    slides.forEach(function(slide){
+      var link = slide.getAttribute('data-slide-link');
+      if(link){ slide.setAttribute('role','link'); slide.setAttribute('tabindex','0'); }
+      slide.addEventListener('pointerdown', function(e){ startX=e.clientX; startY=e.clientY; moved=false; }, {passive:true});
+      slide.addEventListener('pointermove', function(e){ if(Math.abs(e.clientX-startX)>8 || Math.abs(e.clientY-startY)>8) moved=true; }, {passive:true});
+      slide.addEventListener('click', function(e){ var interactive=e.target.closest('a,button,input,textarea,select,label,[data-no-slide-link]'); if(interactive || moved || !link) return; window.location.href=link; });
+      slide.addEventListener('keydown', function(e){ if(!link) return; if(e.key==='Enter' || e.key===' '){ e.preventDefault(); window.location.href=link; } });
+    });
+    dots.forEach(function(dot,index){ dot.addEventListener('click', function(){ stop(); goTo(index); start(); }); });
+    if(prev) prev.addEventListener('click', function(){ stop(); goTo(current - 1); start(); });
+    if(next) next.addEventListener('click', function(){ stop(); goTo(current + 1); start(); });
+    slider.addEventListener('mouseenter', stop); slider.addEventListener('mouseleave', start);
+    slider.addEventListener('focusin', stop); slider.addEventListener('focusout', start);
+    goTo(0); start();
+  }
+  function boot(){ init(document.getElementById('shopify-section-{{ section.id }}')); }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  document.addEventListener('shopify:section:load', function(e){ init(e.target); });
+
+
+ 
+
+
+
+
+
+})();
+</script>
+{% comment %} 
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+$(document).ready(function() {
+  $(".slidelink").eq(0).click(function() {    
+    window.location = 'https://fishermans-marine.com/collections/buy-3-get-1-free';
+  });
+});
+</script> {% endcomment %}
+
+
+<script>
+document.addEventListener("click", function(e) {
+  var el = e.target.closest(".slidelink");
+  if (!el) return;
+
+  var slides = document.querySelectorAll(".slidelink");
+  var index = Array.from(slides).indexOf(el);
+
+  if (index === 0) {
+    window.location = "https://fishermans-marine.com/collections/buy-3-get-1-free";
+  }
+});
+</script>
+
+{%- capture Slides -%}
+  {%- for block in section.blocks -%}
+    {%- capture placeholder_index -%}{%- cycle 1, 2 -%}{%- endcapture -%}
+    {%- assign position = block.settings.text_position | split: '-' -%}
+    {%- assign text_y = position[0] -%}
+    {%- assign text_x = position[1] -%}
+
+    <div
+      class="fm-slideshow__slide slidelink"
+      data-fm-slide
+      {% if block.settings.slide_link != blank %}
+        data-slide-link="{{ block.settings.slide_link }}"
+      {% endif %}
+      {% if request.design_mode %}
+        data-slide-num="{{ forloop.index0 }}"
+      {% endif %}
+      {{ block.shopify_attributes }}
+    >
+      {%- capture Hero_Text -%}
+        {%- render 'hero',
+          heading: block.settings.heading,
+          align: text_x,
+          text: block.settings.text,
+          button: block.settings.button,
+          button_link: block.settings.button_link,
+          button_style: block.settings.button_style,
+          button_color: block.settings.button_color,
+          button_show_arrow: block.settings.button_show_arrow,
+          secondary_button: block.settings.secondary_button,
+          secondary_button_link: block.settings.secondary_button_link,
+          secondary_button_style: block.settings.secondary_button_style,
+          secondary_button_color: block.settings.secondary_button_color,
+          secondary_button_show_arrow: block.settings.secondary_button_show_arrow,
+          color_scheme: block.settings.color_scheme
+        -%}
+      {%- endcapture -%}
+
+      {%- capture Caption -%}
+        {% render 'floating-content',
+          content: Hero_Text,
+          x: text_x,
+          y: text_y,
+          padded: true,
+          absolute: true
+        %}
+      {%- endcapture -%}
+
+      {%- render 'media',
+        image: block.settings.image,
+        mobile_image: block.settings.mobile_image,
+        size: section.settings.image_size,
+        mobile_size: section.settings.mobile_size,
+        overlay: block.settings.image_overlay,
+        content: Caption,
+        color_scheme: block.settings.color_scheme,
+        placeholder: 'lifestyle',
+        placeholder_index: placeholder_index
+      -%}
+    </div>
+  {%- endfor -%}
+{%- endcapture -%}
+
+
+{%- capture Content -%}
+  <div class="fm-slideshow" data-main-header-overlap data-fm-manual-slideshow data-autoplay="{{ section.settings.is_autoplay }}" data-delay="{{ section.settings.autoplay_delay | times: 1000 }}">
+    <div class="fm-slideshow__track" data-fm-track>
+      {{ Slides }}
+    </div>
+
+    {%- if section.blocks.size > 1 and section.settings.navigation_type contains 'buttons' -%}
+      <button class="fm-slideshow__button fm-slideshow__button--prev" type="button" aria-label="Previous slide" data-fm-prev>&lsaquo;</button>
+      <button class="fm-slideshow__button fm-slideshow__button--next" type="button" aria-label="Next slide" data-fm-next>&rsaquo;</button>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 1 and section.settings.navigation_type contains 'pagination' -%}
+      <div class="fm-slideshow__pagination" aria-label="Slideshow pagination">
+        {%- for block in section.blocks -%}
+          <button class="fm-slideshow__dot" type="button" aria-label="Go to slide {{ forloop.index }}" data-fm-dot></button>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+{%- endcapture -%}
+
+{%- render 'section-body', content: Content -%}
+
+{% schema %}
+{
+  "name": "Slideshow",
+  "tag": "section",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Image"
+    },
+    {
+      "type": "select",
+      "id": "image_size",
+      "label": "Size",
+      "options": [
+        {
+          "value": "full",
+          "label": "Full height"
+        },
+        {
+          "value": "large",
+          "label": "Large (70%)"
+        },
+        {
+          "value": "medium",
+          "label": "Medium (60%)"
+        },
+        {
+          "value": "small",
+          "label": "Small (50%)"
+        },
+        {
+          "value": "16x9",
+          "label": "Widescreen (16x9)"
+        },
+        {
+          "value": "21x9",
+          "label": "Ultrawide (21x9)"
+        },
+        {
+          "value": "original",
+          "label": "Original image size"
+        }
+      ],
+      "default": "16x9"
+    },
+    {
+      "type": "select",
+      "id": "mobile_size",
+      "options": [
+        {
+          "value": "full",
+          "label": "Full height"
+        },
+        {
+          "value": "large",
+          "label": "Large (70%)"
+        },
+        {
+          "value": "medium",
+          "label": "Medium (60%)"
+        },
+        {
+          "value": "small",
+          "label": "Small (50%)"
+        },
+        {
+          "value": "9x16",
+          "label": "Instagram story (9x16)"
+        },
+        {
+          "value": "4x5",
+          "label": "Facebook feed (4x5)"
+        },
+        {
+          "value": "original",
+          "label": "Original image size"
+        }
+      ],
+      "default": "9x16",
+      "label": "Mobile size"
+    },
+    {
+      "type": "select",
+      "id": "navigation_type",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "pagination",
+          "label": "Bullets"
+        },
+        {
+          "value": "buttons",
+          "label": "Arrows"
+        },
+        {
+          "value": "pagination_buttons",
+          "label": "Bullets and arrows"
+        }
+      ],
+      "label": "Slide navigation",
+      "default": "pagination"
+    },
+    {
+      "type": "checkbox",
+      "id": "is_autoplay",
+      "default": true,
+      "label": "Enable autoplay"
+    },
+    {
+      "type": "range",
+      "id": "autoplay_delay",
+      "min": 3,
+      "max": 5,
+      "step": 1,
+      "label": "Change slides every",
+      "default": 3,
+      "unit": "sec"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile_image",
+          "label": "Mobile image (optional)"
+        },
+        {
+          "type": "url",
+          "id": "slide_link",
+          "label": "Slide link",
+          "info": "Optional. Makes the full slide clickable. Buttons inside the slide will still use their own links."
+        },
+        {
+          "type": "range",
+          "id": "image_overlay",
+          "label": "Overlay opacity",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 40
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "default": "Talk about your brand",
+          "label": "Heading"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "default": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>",
+          "label": "Description"
+        },
+        {
+          "type": "select",
+          "id": "color_scheme",
+          "options": [
+            {
+              "value": "default",
+              "label": "Default"
+            },
+            {
+              "value": "invert",
+              "label": "Inverted"
+            }
+          ],
+          "default": "invert",
+          "label": "Color scheme"
+        },
+        {
+          "type": "select",
+          "id": "text_position",
+          "label": "Alignment",
+          "options": [
+            {
+              "value": "top-left",
+              "label": "Top left"
+            },
+            {
+              "value": "top-center",
+              "label": "Top center"
+            },
+            {
+              "value": "top-right",
+              "label": "Top right"
+            },
+            {
+              "value": "center-left",
+              "label": "Center left"
+            },
+            {
+              "value": "center-center",
+              "label": "Center"
+            },
+            {
+              "value": "center-right",
+              "label": "Center right"
+            },
+            {
+              "value": "bottom-left",
+              "label": "Bottom left"
+            },
+            {
+              "value": "bottom-center",
+              "label": "Bottom center"
+            },
+            {
+              "value": "bottom-right",
+              "label": "Bottom right"
+            }
+          ],
+          "default": "center-center"
+        },
+        {
+          "type": "header",
+          "content": "Primary button"
+        },
+        {
+          "type": "text",
+          "id": "button",
+          "label": "Text"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Link"
+        },
+        {
+          "type": "select",
+          "id": "button_style",
+          "label": "Style",
+          "options": [
+            {
+              "value": "default",
+              "label": "Default"
+            },
+            {
+              "value": "ghost",
+              "label": "Outline"
+            },
+            {
+              "value": "link",
+              "label": "Link"
+            }
+          ],
+          "default": "default"
+        },
+        {
+          "type": "checkbox",
+          "id": "button_show_arrow",
+          "label": "Show arrow",
+          "default": true
+        },
+        {
+          "type": "header",
+          "content": "Secondary button"
+        },
+        {
+          "type": "text",
+          "id": "secondary_button",
+          "label": "Text"
+        },
+        {
+          "type": "url",
+          "id": "secondary_button_link",
+          "label": "Link"
+        },
+        {
+          "type": "select",
+          "id": "secondary_button_style",
+          "label": "Style",
+          "options": [
+            {
+              "value": "default",
+              "label": "Default"
+            },
+            {
+              "value": "ghost",
+              "label": "Outline"
+            },
+            {
+              "value": "link",
+              "label": "Link"
+            }
+          ],
+          "default": "default"
+        },
+        {
+          "type": "checkbox",
+          "id": "secondary_button_show_arrow",
+          "label": "Show arrow",
+          "default": true
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Slideshow gallery",
+      "category": "Image",
+      "blocks": [
+        {
+          "type": "slide"
+        },
+        {
+          "type": "slide"
+        },
+        {
+          "type": "slide"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

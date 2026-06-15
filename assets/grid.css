@@ -1,0 +1,35 @@
+.\#grid{
+  display:grid;
+  --gap:var(--grid-gap, 1rem);
+  --row-gap:var(--grid-row-gap, var(--gap));
+  gap:var(--gap);
+  row-gap:var(--row-gap);
+}
+
+.\#grid.\@gap\:none{--grid-gap:0}
+.\#grid.\@gap\:sm{--grid-gap:0.5rem}
+.\#grid.\@gap\:md{--grid-gap:1rem}
+.\#grid.\@gap\:lg{--grid-gap:2rem}
+
+.\#grid.\@strict{
+  grid-template-columns:repeat(12,minmax(0,1fr));
+}
+
+.\#grid.\@outer-gap{
+  padding:var(--gap);
+}
+
+.\#grid.\@strict .\#column.\@span\:3{grid-column:span 3}
+.\#grid.\@strict .\#column.\@span\:4{grid-column:span 4}
+.\#grid.\@strict .\#column.\@span\:5{grid-column:span 5}
+.\#grid.\@strict .\#column.\@span\:6{grid-column:span 6}
+.\#grid.\@strict .\#column.\@span\:7{grid-column:span 7}
+.\#grid.\@strict .\#column.\@span\:8{grid-column:span 8}
+.\#grid.\@strict .\#column.\@span\:9{grid-column:span 9}
+.\#grid.\@strict .\#column.\@span\:12{grid-column:span 12}
+
+@media (max-width:991px){
+  .\#grid.\@strict .\#column.\@span\:mobile\:12{
+    grid-column:span 12;
+  }
+}

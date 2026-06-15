@@ -1,0 +1,236 @@
+<section class="promo-image-cards">
+  <div class="promo-image-cards__wrap">
+    {% for block in section.blocks %}
+      <a href="{{ block.settings.link | default: '#' }}" class="promo-card" {{ block.shopify_attributes }}>
+        {% if block.settings.image != blank %}
+          <img
+            src="{{ block.settings.image | image_url: width: 1200 }}"
+            alt="{{ block.settings.title | escape }}"
+            class="promo-card__image"
+            loading="lazy"
+          >
+        {% endif %}
+
+        <div class="promo-card__overlay"></div>
+
+        <div class="promo-card__content">
+          {% if block.settings.title != blank %}
+            <h3 class="promo-card__title">{{ block.settings.title }}</h3>
+          {% endif %}
+
+          {% if block.settings.button_label != blank %}
+            <span class="promo-card__button">{{ block.settings.button_label }}</span>
+          {% endif %}
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+<style>
+  .promo-image-cards {
+    padding: 18px;
+    background: #efefef;
+  }
+
+  .promo-image-cards__wrap {
+    max-width: 1900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .promo-card {
+    position: relative;
+    display: block;
+    min-height: 585px;
+    border-radius: 14px;
+    overflow: hidden;
+    text-decoration: none;
+    background: #222;
+  }
+
+  .promo-card__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .promo-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  background: #ddd;
+}
+
+  .promo-card__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.35), rgba(0,0,0,0.08));
+    z-index: 1;
+  }
+
+  .promo-card__content {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    text-align: center;
+    padding: 32px 24px 42px;
+  }
+
+  .promo-card__title {
+    margin: 0 0 26px;
+    color: #fff;
+    text-transform: uppercase;
+    font-size: 54px;
+    line-height: 0.95;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-shadow: 0 4px 8px rgba(0,0,0,0.45);
+  }
+
+  .promo-card__button {
+    display: inline-block;
+    min-width: 190px;
+    padding: 18px 28px;
+    background: #0b0b0b;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    border: 2px solid #0b0b0b;
+    transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  }
+
+  .promo-card:hover .promo-card__image {
+    transform: scale(1.08);
+  }
+
+  .promo-card:hover .promo-card__button {
+    background: #8b1e1e;
+    border-color: #8b1e1e;
+    color: #fff;
+  }
+
+  @media screen and (min-width: 990px) {
+    .promo-image-cards__wrap {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media screen and (max-width: 1400px) {
+    .promo-card {
+      min-height:460px;
+    }
+
+    .promo-card__title {
+      font-size: 42px;
+    }
+  }
+
+  @media screen and (max-width: 989px) {
+    .promo-card {
+      min-height: 520px;
+    }
+
+    .promo-card__title {
+      font-size: 34px;
+      margin-bottom: 20px;
+    }
+
+    .promo-card__button {
+      min-width: 170px;
+      padding: 16px 24px;
+      font-size: 15px;
+      letter-spacing: 3px;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .promo-image-cards {
+      padding: 12px;
+    }
+
+    .promo-image-cards__wrap {
+      gap: 12px;
+    }
+
+    .promo-card {
+      min-height: 420px;
+      border-radius: 10px;
+    }
+
+    .promo-card__content {
+      padding: 20px 16px 26px;
+    }
+
+    .promo-card__title {
+      font-size: 26px;
+      margin-bottom: 16px;
+    }
+
+    .promo-card__button {
+      min-width: 140px;
+      padding: 13px 18px;
+      font-size: 13px;
+      letter-spacing: 2px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Promo image cards",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Promo card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Background image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "New Arrivals"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label",
+          "default": "Shop Now"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Card link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "presets": [
+    {
+      "name": "Promo image cards",
+      "blocks": [
+        { "type": "card" },
+        { "type": "card" },
+        { "type": "card" }
+      ]
+    }
+  ]
+}
+{% endschema %}

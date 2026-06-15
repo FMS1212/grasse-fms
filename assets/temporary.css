@@ -1,0 +1,17 @@
+#shopify-section-template--25563997241658__featured_collections_eaA4EU img{object-fit: contain;}
+
+#shopify-section-template--25563997241658__featured_collections_eaA4EU .card-collection__content:not(.card-collection__content-arrow) h4 span
+{font-size:15px;}
+#shopify-section-template--25563997241658__blocks_BerzBd{padding-left:32px;padding-right:32px;}
+
+.footer__block-heading{font-size:var(--font-size-static-md);}
+
+#shopify-section-template--25563997241658__store_locator_xyWCNr h3{
+     white-space: nowrap;;
+     
+
+}
+.product-card .product-card__info .product-card__title{font-size:15px !important;}
+.product-card .product-card__info .product-card__price .price
+{font-size:18px!important;font-weight:bold;}
+product-variant-selects{font-weight:bold;}

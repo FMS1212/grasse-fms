@@ -1,0 +1,317 @@
+<section class="three-feature-cards">
+  <div class="three-feature-cards__wrap">
+    
+    <div class="three-feature-card three-feature-card--text">
+      {% if section.settings.left_heading != blank %}
+        <h2 class="three-feature-card__heading">{{ section.settings.left_heading }}</h2>
+      {% endif %}
+
+      {% if section.settings.left_text != blank %}
+        <div class="three-feature-card__text rte">
+          {{ section.settings.left_text }}
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="three-feature-card three-feature-card--image">
+      {% if section.settings.card_2_image != blank %}
+        <img
+          src="{{ section.settings.card_2_image | image_url: width: 1200 }}"
+          alt="{{ section.settings.card_2_heading | escape }}"
+          class="three-feature-card__bg"
+          loading="lazy"
+        >
+      {% endif %}
+
+      <div class="three-feature-card__overlay"></div>
+
+      <div class="three-feature-card__content">
+        {% if section.settings.card_2_heading != blank %}
+          <h3 class="three-feature-card__title">{{ section.settings.card_2_heading }}</h3>
+        {% endif %}
+
+        {% if section.settings.card_2_button_label != blank %}
+          <a href="{{ section.settings.card_2_button_link | default: '#' }}" class="three-feature-card__button">
+            {{ section.settings.card_2_button_label }}
+          </a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="three-feature-card three-feature-card--image">
+      {% if section.settings.card_3_image != blank %}
+        <img
+          src="{{ section.settings.card_3_image | image_url: width: 1200 }}"
+          alt="{{ section.settings.card_3_heading | escape }}"
+          class="three-feature-card__bg"
+          loading="lazy"
+        >
+      {% endif %}
+
+      <div class="three-feature-card__overlay"></div>
+
+      <div class="three-feature-card__content">
+        {% if section.settings.card_3_heading != blank %}
+          <h3 class="three-feature-card__title">{{ section.settings.card_3_heading }}</h3>
+        {% endif %}
+
+        {% if section.settings.card_3_button_label != blank %}
+          <a href="{{ section.settings.card_3_button_link | default: '#' }}" class="three-feature-card__button">
+            {{ section.settings.card_3_button_label }}
+          </a>
+        {% endif %}
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .three-feature-cards {
+    background: #e9e9e9;
+    padding: 22px;
+  }
+
+  .three-feature-cards__wrap {
+    max-width: 1800px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .three-feature-card {
+    position: relative;
+    min-height: 620px;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .three-feature-card--text {
+    background: #050505;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 48px 23px;
+    text-align: center;
+  }
+  .three-feature-card--text h2 {
+    font-size:1.7em;
+    }
+    .three-feature-card--text p {
+      font-size:1.2em;
+    }
+
+  .three-feature-card__heading {
+    margin: 0 0 26px;
+    font-size: 30px;
+    line-height: 1.2;
+    font-weight: 500;
+    color: #fff;
+  }
+
+  .three-feature-card__text {
+    max-width: 470px;
+    margin: 0 auto;
+    font-size: 22px;
+    line-height: 1.7;
+    color: #fff;
+  }
+
+  .three-feature-card__text p {
+    margin: 0;
+  }
+
+  .three-feature-card--image {
+    background: #222;
+  }
+
+  .three-feature-card__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .three-feature-card__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.45), rgba(0,0,0,0.1));
+  }
+
+  .three-feature-card__content {
+    position: absolute;
+    left: 50%;
+    bottom: 42px;
+    transform: translateX(-50%);
+    width: calc(100% - 40px);
+    text-align: center;
+    z-index: 2;
+  }
+
+  .three-feature-card__title {
+    margin: 0 0 22px;
+    font-size: 28px;
+    line-height: 1.2;
+    font-weight: 500;
+    letter-spacing: 1px;
+    color: #fff;
+    text-transform: uppercase;
+  }
+
+  .three-feature-card__button {
+    display: inline-block;
+    min-width: 180px;
+    padding: 18px 30px;
+    background: #050505;
+    color: #fff;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: none;
+    transition: background 0.25s ease, transform 0.25s ease;
+  }
+
+  .three-feature-card__button:hover {
+    background: #1a1a1a;
+    transform: translateY(-2px);
+  }
+
+  @media screen and (min-width: 990px) {
+    .three-feature-cards__wrap {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media screen and (max-width: 989px) {
+    .three-feature-card {
+      min-height: 520px;
+    }
+
+    .three-feature-card__heading {
+      font-size: 26px;
+    }
+
+    .three-feature-card__text {
+      font-size: 20px;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .three-feature-cards {
+      padding: 14px;
+    }
+
+    .three-feature-cards__wrap {
+      gap: 18px;
+    }
+
+    .three-feature-card {
+      min-height: 420px;
+      border-radius: 12px;
+    }
+
+    .three-feature-card--text {
+      padding: 34px 22px;
+    }
+
+    .three-feature-card__heading {
+      font-size: 22px;
+      margin-bottom: 18px;
+    }
+
+    .three-feature-card__text {
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    .three-feature-card__title {
+      font-size: 22px;
+      margin-bottom: 16px;
+    }
+
+    .three-feature-card__button {
+      min-width: 150px;
+      padding: 14px 22px;
+      font-size: 14px;
+      letter-spacing: 3px;
+    }
+
+    .three-feature-card__content {
+      bottom: 28px;
+      width: calc(100% - 24px);
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Three feature cards",
+  "settings": [
+    {
+      "type": "text",
+      "id": "left_heading",
+      "label": "Left card heading",
+      "default": "The Pulse Of The Pacific Northwest"
+    },
+    {
+      "type": "richtext",
+      "id": "left_text",
+      "label": "Left card text",
+      "default": "<p>Stay up to date with the latest fishing reports and upcoming events—from river conditions to in-store happenings, we've got you covered.</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "card_2_image",
+      "label": "Second card image"
+    },
+    {
+      "type": "text",
+      "id": "card_2_heading",
+      "label": "Second card title",
+      "default": "Fishing Reports"
+    },
+    {
+      "type": "text",
+      "id": "card_2_button_label",
+      "label": "Second card button label",
+      "default": "Explore"
+    },
+    {
+      "type": "url",
+      "id": "card_2_button_link",
+      "label": "Second card button link"
+    },
+    {
+      "type": "image_picker",
+      "id": "card_3_image",
+      "label": "Third card image"
+    },
+    {
+      "type": "text",
+      "id": "card_3_heading",
+      "label": "Third card title",
+      "default": "Events"
+    },
+    {
+      "type": "text",
+      "id": "card_3_button_label",
+      "label": "Third card button label",
+      "default": "Explore"
+    },
+    {
+      "type": "url",
+      "id": "card_3_button_link",
+      "label": "Third card button link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Three feature cards"
+    }
+  ]
+}
+{% endschema %}
